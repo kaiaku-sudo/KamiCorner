@@ -189,40 +189,40 @@
     <script>
         function calculateNonHolobykg(button) {
             const card = button.closest('.card');
-            const kg = parseFloat(card.querySelector('.kg').value)/0.00816696914700544464609800362976 || 0;
-            const result = (kg * 0.01) ;
+            const kg = parseFloat(card.querySelector('.kg').value)/0.00181488203266787658802177858439 || 0;
+            const result = (kg * 0.00816696914700544464609800362976) ;
 			card.querySelector('.output').textContent = result.toFixed(2);
         }
 		function calculateNonHolobyqty(button) {
             const card = button.closest('.card');
             const qty = parseFloat(card.querySelector('.qty').value) || 0;
-            const result = (qty * 0.01) ;
+            const result = (qty * 0.00816696914700544464609800362976) ;
             card.querySelector('.output').textContent = result.toFixed(2);
         }
 
         function calculateReversebykg(button) {
             const card = button.closest('.card');
-            const kg = parseFloat(card.querySelector('.kg').value)/0.03488372093023255813953488372093 || 0;
-            const result = (kg * 0.05) ;
+            const kg = parseFloat(card.querySelector('.kg').value)/0.0019379844961240310077519379845 || 0;
+            const result = (kg * 0.03488372093023255813953488372093) ;
             card.querySelector('.output').textContent = result.toFixed(2);
         }
 		function calculateReversebyqty(button) {
             const card = button.closest('.card');
             const qty = parseFloat(card.querySelector('.qty').value) || 0;
-            const result = (qty * 0.05) ;
+            const result = (qty * 0.03488372093023255813953488372093) ;
             card.querySelector('.output').textContent = result.toFixed(2);
         }
 
         function calculateHolobykg(button) {
             const card = button.closest('.card');
-            const kg = parseFloat(card.querySelector('.kg').value)/0.02723735408560311284046692607004 || 0;
-            const result = (kg * 0.04) ;
+            const kg = parseFloat(card.querySelector('.kg').value)/0.00194552529182879377431906614786 || 0;
+            const result = (kg * 0.02723735408560311284046692607004) ;
             card.querySelector('.output').textContent = result.toFixed(2);
         }
 		function calculateHolobyqty(button) {
             const card = button.closest('.card');
             const qty = parseFloat(card.querySelector('.qty').value) || 0;
-            const result = (qty * 0.04) ;
+            const result = (qty * 0.02723735408560311284046692607004) ;
             card.querySelector('.output').textContent = result.toFixed(2);
         }
 
@@ -250,5 +250,6 @@
     </script>
 </body>
 </html>
+
 
 
