@@ -184,8 +184,10 @@
     </div>
 	<div class="total">
         Totale complessivo: <span id="total-sum">0.00</span> €
+        <br>
 		Totale Buono in carte <span id="total-buono">0.00</span> €
-        <button align="center" onclick="calculateTotalSum(); calculateBuono();">Calcola Totale</button>
+        <br>
+        <button align="center" onclick="calculateTotalSum(); calculateTotalBuono();">Calcola Totale</button>
 		</div> 
     <script>
         function calculateNonHolobykg(button) {
@@ -256,7 +258,8 @@
 		        const title = card.querySelector('h3').textContent.toLowerCase();
 		        const kgInput = parseFloat(card.querySelector('.kg').value) || 0;
 		        const qtyInput = parseFloat(card.querySelector('.qty').value) || 0;
-		
+                const output = parseFloat(card.querySelector('.output').textContent) || 0;
+
 		        let prezzoKg = 0;
 		        let cartePerKg = 0;
 		
@@ -270,7 +273,7 @@
 		            prezzoKg = 20;
 		            cartePerKg = 516;
 		        } else if(title.includes('reverse')){
-					prezzoKg = 5,51;
+					prezzoKg = 5.51;
 		            cartePerKg = 551;
 				}else{
 		            return; 
@@ -285,6 +288,7 @@
 		        }
 		
 		        totalBuono += kgTotali * prezzoKg;
+                //totalBuono += output;
 		    });
 		
 		    document.getElementById('total-buono').textContent = totalBuono.toFixed(2);
@@ -293,8 +297,6 @@
     </script>
 </body>
 </html>
-
-
 
 
 
