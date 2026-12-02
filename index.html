@@ -19,16 +19,6 @@
             padding: 20px;
         }
 
-        .container button {
-            padding: 8px 12px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
         .card {
             background-color: white;
             border: 1px solid #ddd;
@@ -72,7 +62,7 @@
         }
 
         .card input[type="number"] {
-            width: 50px;
+            width: 70px;
             padding: 5px;
             margin: 5px;
             border: 1px solid #ddd;
@@ -85,35 +75,11 @@
             margin-top: 10px;
         }
 
-        .card button {
-            padding: 8px 12px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .card button:hover {
-            background-color: #0056b3;
-        }
-
         .total {
             text-align: center;
             font-size: 18px;
             color: #007bff;
             margin: 20px;
-        }
-
-        .total button {
-            padding: 8px 12px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 10px;
         }
     </style>
     aggiornato a 26/02/2026
@@ -121,149 +87,103 @@
 <body>
     <div class="container">
         <!-- Card 1: Non Holo -->
-        <div class="card">
+        <div class="card" data-type="non-holo">
             <img src="1-non-holo.jpg" alt="Pikachu">
             <div class="card-content">
                 <h3>Non Holo</h3>
                 <p class="price">2€ al Kg.</p>
                 <h4>1kg = 551 carte</h4>
-                <label>Kg. <input type="number" min="0" class="kg"></label>
-                <label>Q.tà <input type="number" min="0" class="qty"></label>
-                <button onclick="calculateNonHolobykg(this)">Kg</button>
-                <button onclick="calculateNonHolobyqty(this)">Qtà</button>
-                <div class="result">Risultato: <span class="output">0</span></div>
+                <label>Kg. <input type="number" min="0" step="any" class="kg" aria-label="Chilogrammi Non Holo"></label>
+                <label>Q.tà <input type="number" min="0" step="1" class="qty" aria-label="Quantità Non Holo"></label>
+                <div class="result">Risultato: <span class="output">0.00</span> €</div>
             </div>
         </div>
 
         <!-- Card 2: Reverse -->
-        <div class="card">
+        <div class="card" data-type="reverse">
             <img src="2-reverse.jpg" alt="Natu Reverse">
             <div class="card-content">
                 <h3>Reverse/Pokeball</h3>
                 <p class="price">18€ al Kg.</p>
                 <h4>1kg = 516 carte</h4>
-                <label>Kg. <input type="number" min="0" class="kg"></label>
-                <label>Q.tà <input type="number" min="0" class="qty"></label>
-                <button onclick="calculateReversebykg(this)">Kg</button>
-                <button onclick="calculateReversebyqty(this)">Qtà</button>
-                <div class="result">Risultato: <span class="output">0</span></div>
+                <label>Kg. <input type="number" min="0" step="any" class="kg" aria-label="Chilogrammi Reverse/Pokeball"></label>
+                <label>Q.tà <input type="number" min="0" step="1" class="qty" aria-label="Quantità Reverse/Pokeball"></label>
+                <div class="result">Risultato: <span class="output">0.00</span> €</div>
             </div>
         </div>
 
         <!-- Card 3: Holo -->
-        <div class="card">
+        <div class="card" data-type="holo">
             <img src="3-holo.jpg" alt="Omastar Holo">
             <div class="card-content">
                 <h3>Holo</h3>
                 <p class="price">8€ al Kg.</p>
                 <h4>1kg = 514 carte</h4>
-                <label>Kg. <input type="number" min="0" class="kg"></label>
-                <label>Q.tà <input type="number" min="0" class="qty"></label>
-                <button onclick="calculateHolobykg(this)">Kg</button>
-                <button onclick="calculateHolobyqty(this)">Qtà</button>
-                <div class="result">Risultato: <span class="output">0</span></div>
+                <label>Kg. <input type="number" min="0" step="any" class="kg" aria-label="Chilogrammi Holo"></label>
+                <label>Q.tà <input type="number" min="0" step="1" class="qty" aria-label="Quantità Holo"></label>
+                <div class="result">Risultato: <span class="output">0.00</span> €</div>
             </div>
         </div>
 
-        <!-- Card 4: yugioh -->
-        <div class="card">
+        <!-- Card 4: Yu-Gi-Oh! -->
+        <div class="card" data-type="yugioh">
             <img src="yugi.jpg" alt="yugioh bulk">
             <div class="card-content">
                 <h3>Yu-gi-oh! bulk</h3>
                 <p class="price">0,01 €/cad.</p>
                 <h4>1kg = 551 carte</h4>
-                <label>Kg. <input type="number" min="0" class="kg"></label>
-                <label>Q.tà <input type="number" min="0" class="qty"></label>
-                <button onclick="calculateUltraRarebykg(this)">Kg</button>
-                <button onclick="calculateUltraRarebyqty(this)">Qtà</button>
-                <div class="result">Risultato: <span class="output">0</span></div>
+                <label>Kg. <input type="number" min="0" step="any" class="kg" aria-label="Chilogrammi Yu-Gi-Oh"></label>
+                <label>Q.tà <input type="number" min="0" step="1" class="qty" aria-label="Quantità Yu-Gi-Oh"></label>
+                <div class="result">Risultato: <span class="output">0.00</span> €</div>
             </div>
         </div>
     </div>
 
-    <div class="total">
+    <div class="total" aria-live="polite">
         Totale complessivo: <span id="total-sum">0.00</span> €
-        <br>
-        <!--Totale Buono in carte <span id="total-buono">0.00</span> € -->
-        <br>
-        <button align="center" onclick="calculateTotalSum()">Calcola Totale</button>
     </div>
 
     <script>
-        function calculateNonHolobykg(button) {
-            const card = button.closest('.card');
-            const kg = parseFloat(card.querySelector('.kg').value) / 0.00181488203266787658802177858439 || 0;
-            const result = kg * 0.00362976406533575317604355716878;
-            card.querySelector('.output').textContent = result.toFixed(2);
-        }
+        // Mantiene i coefficienti delle formule precedentemente associati ai pulsanti.
+        const calculationFormulas = {
+            'non-holo': {
+                kgDivisor: 0.00181488203266787658802177858439,
+                kgFactor: 0.00362976406533575317604355716878,
+                qtyFactor: 0.00362976406533575317604355716878
+            },
+            reverse: {
+                kgDivisor: 0.0019379844961240310077519379845,
+                kgFactor: 0.03488372093023255813953488372093,
+                qtyFactor: 0.03488372093023255813953488372093
+            },
+            holo: {
+                kgDivisor: 0.00194552529182879377431906614786,
+                kgFactor: 0.01556420233463035019455252918288,
+                qtyFactor: 0.01556420233463035019455252918288
+            },
+            yugioh: {
+                kgDivisor: 0.0018148820326679,
+                kgFactor: 0.01,
+                qtyFactor: 0.01
+            }
+        };
 
-        function calculateNonHolobyqty(button) {
-            const card = button.closest('.card');
-            const qty = parseFloat(card.querySelector('.qty').value) || 0;
-            const result = qty * 0.00362976406533575317604355716878;
-            card.querySelector('.output').textContent = result.toFixed(2);
-        }
+        function calculateCard(card, mode) {
+            const formula = calculationFormulas[card.dataset.type];
+            const input = card.querySelector(mode === 'kg' ? '.kg' : '.qty');
+            const value = Number.parseFloat(input.value) || 0;
+            const result = mode === 'kg'
+                ? (value / formula.kgDivisor) * formula.kgFactor
+                : value * formula.qtyFactor;
 
-        function calculateReversebykg(button) {
-            const card = button.closest('.card');
-            const kg = parseFloat(card.querySelector('.kg').value) / 0.0019379844961240310077519379845 || 0;
-            const result = kg * 0.03488372093023255813953488372093;
-            card.querySelector('.output').textContent = result.toFixed(2);
-        }
-
-        function calculateReversebyqty(button) {
-            const card = button.closest('.card');
-            const qty = parseFloat(card.querySelector('.qty').value) || 0;
-            const result = qty * 0.03488372093023255813953488372093;
-            card.querySelector('.output').textContent = result.toFixed(2);
-        }
-
-        function calculateHolobykg(button) {
-            const card = button.closest('.card');
-            const kg = parseFloat(card.querySelector('.kg').value) / 0.00194552529182879377431906614786 || 0;
-            const result = kg * 0.01556420233463035019455252918288;
-            card.querySelector('.output').textContent = result.toFixed(2);
-        }
-
-        function calculateHolobyqty(button) {
-            const card = button.closest('.card');
-            const qty = parseFloat(card.querySelector('.qty').value) || 0;
-            const result = qty * 0.01556420233463035019455252918288;
-            card.querySelector('.output').textContent = result.toFixed(2);
-        }
-
-        function calculateUltraRarebykg(button) {
-            const card = button.closest('.card');
-            const kg = parseFloat(card.querySelector('.kg').value) / 0.0018148820326679 || 0;
-            const result = kg * 0.01;
-            card.querySelector('.output').textContent = result.toFixed(2);
-        }
-
-        function calculateUltraRarebyqty(button) {
-            const card = button.closest('.card');
-            const qty = parseFloat(card.querySelector('.qty').value) || 0;
-            const result = qty * 0.01;
             card.querySelector('.output').textContent = result.toFixed(2);
         }
 
         function calculateTotalSum() {
-            let totalSum = 0;
+            const total = [...document.querySelectorAll('.card .output')]
+                .reduce((sum, output) => sum + (Number.parseFloat(output.textContent) || 0), 0);
 
-            document.querySelectorAll('.output').forEach(output => {
-                totalSum += parseFloat(output.textContent) || 0;
-            });
-
-            document.getElementById('total-sum').textContent = totalSum.toFixed(2);
-        }
-
-        function calculateForCard(card, mode) {
-            const button = card.querySelector(mode === 'kg'
-                ? 'button[onclick*="bykg"]'
-                : 'button[onclick*="byqty"]');
-
-            if (button) {
-                button.click();
-            }
+            document.getElementById('total-sum').textContent = total.toFixed(2);
         }
 
         document.querySelectorAll('.card').forEach(card => {
@@ -273,30 +193,21 @@
             kgInput.addEventListener('input', () => {
                 if (kgInput.value !== '') {
                     qtyInput.value = '';
-                    calculateForCard(card, 'kg');
-                } else {
-                    card.querySelector('.output').textContent = '0';
                 }
 
+                calculateCard(card, 'kg');
                 calculateTotalSum();
             });
 
             qtyInput.addEventListener('input', () => {
                 if (qtyInput.value !== '') {
                     kgInput.value = '';
-                    calculateForCard(card, 'qty');
-                } else {
-                    card.querySelector('.output').textContent = '0';
                 }
 
+                calculateCard(card, 'qty');
                 calculateTotalSum();
             });
-
-            kgInput.addEventListener('change', calculateTotalSum);
-            qtyInput.addEventListener('change', calculateTotalSum);
         });
-
-        calculateTotalSum();
     </script>
 </body>
 </html>
